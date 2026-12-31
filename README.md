@@ -7,6 +7,8 @@ webhooks. Each library works on its own, and the ones for one platform fit toget
 
 ## Find your library
 
+The [library picker](https://piotr-janczukowicz.github.io/api-java-hub/) shows the dependency to copy and a short example. Or choose here:
+
 | I want to | GitHub | GitLab | Bitbucket Cloud |
 |---|---|---|---|
 | work with objects that have methods | [github-sdk](https://github.com/piotr-janczukowicz/github-sdk) | [gitlab-sdk](https://github.com/piotr-janczukowicz/gitlab-sdk) | [bitbucket-cloud-sdk](https://github.com/piotr-janczukowicz/bitbucket-cloud-sdk) |
