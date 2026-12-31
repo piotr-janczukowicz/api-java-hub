@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java libraries for GitHub, GitLab and Bitbucket</title>
+<meta name="description" content="Java 21 libraries for GitHub, GitLab and Bitbucket: object SDKs, REST and GraphQL clients and typed webhook events. Pick a platform and a task, copy the dependency.">
+<meta property="og:title" content="Java libraries for GitHub, GitLab and Bitbucket">
+<meta property="og:description" content="Object SDKs, REST and GraphQL clients and typed webhook events for Java 21.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://piotr-janczukowicz.github.io/api-java-hub/">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://piotr-janczukowicz.github.io/api-java-hub/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="wrap top">
+  <a class="name" href="./">api-java-hub</a>
+  <nav>
+    <a href="#libraries">Libraries</a>
+    <a href="#products">Products</a>
+    <a href="https://github.com/piotr-janczukowicz/api-java-hub">Source</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap intro">
+    <h1>Java libraries for GitHub, GitLab and Bitbucket</h1>
+    <p>Call the API, work with it as objects, or receive webhooks. Java 21, MIT licensed, on Maven Central.</p>
+  </section>
+
+  <section class="wrap picker" id="picker" aria-label="Find your library" hidden>
+    <form class="choices">
+      <fieldset>
+        <legend>Platform</legend>
+        <label><input type="radio" name="platform" value="github" checked><span>GitHub</span></label>
+        <label><input type="radio" name="platform" value="gitlab"><span>GitLab</span></label>
+        <label><input type="radio" name="platform" value="bitbucket"><span>Bitbucket Cloud</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>I want to</legend>
+        <label><input type="radio" name="task" value="sdk" checked><span>work with objects<small>Issues, repositories and pull requests with methods</small></span></label>
+        <label><input type="radio" name="task" value="rest"><span>call the REST API<small>Typed requests and answers for the whole API</small></span></label>
+        <label><input type="radio" name="task" value="graphql"><span>query the GraphQL API<small id="graphql-note">Only the fields your code reads</small></span></label>
+        <label><input type="radio" name="task" value="webhook"><span>receive webhooks<small>Typed events, with the signature checked first</small></span></label>
+      </fieldset>
+    </form>
+
+    <div class="result">
+      <div aria-live="polite">
+        <h2 id="library"></h2>
+        <p id="summary"></p>
+      </div>
+      <div class="code">
+        <div class="bar">
+          <div class="tabs" role="group" aria-label="Build tool">
+            <button type="button" data-tool="maven" aria-pressed="true">Maven</button>
+            <button type="button" data-tool="gradle" aria-pressed="false">Gradle</button>
+          </div>
+          <button type="button" class="copy" data-copy="install">Copy</button>
+        </div>
+        <pre tabindex="0" aria-label="Dependency"><code id="install"></code></pre>
+      </div>
+      <p class="hint" id="version-hint" hidden>The current version could not be read. Replace <code>LATEST_VERSION</code> with the one on Maven Central.</p>
+      <div class="code">
+        <div class="bar"><span>Example</span><button type="button" class="copy" data-copy="example">Copy</button></div>
+        <pre tabindex="0" aria-label="Example"><code id="example"></code></pre>
+      </div>
+      <ul class="links" id="links"></ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="libraries">
+    <h2>All libraries</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th scope="col">Task</th><th scope="col">GitHub</th><th scope="col">GitLab</th><th scope="col">Bitbucket Cloud</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Objects</th><td><a href="https://github.com/piotr-janczukowicz/github-sdk">github-sdk</a></td><td><a href="https://github.com/piotr-janczukowicz/gitlab-sdk">gitlab-sdk</a></td><td><a href="https://github.com/piotr-janczukowicz/bitbucket-cloud-sdk">bitbucket-cloud-sdk</a></td></tr>
+        <tr><th scope="row">REST</th><td><a href="https://github.com/piotr-janczukowicz/github-rest-client">github-rest-client</a></td><td><a href="https://github.com/piotr-janczukowicz/gitlab-rest-client">gitlab-rest-client</a></td><td><a href="https://github.com/piotr-janczukowicz/bitbucket-cloud-rest-client">bitbucket-cloud-rest-client</a></td></tr>
+        <tr><th scope="row">GraphQL</th><td><a href="https://github.com/piotr-janczukowicz/github-graphql-client">github-graphql-client</a></td><td><a href="https://github.com/piotr-janczukowicz/gitlab-graphql-client">gitlab-graphql-client</a></td><td>-</td></tr>
+        <tr><th scope="row">Webhooks</th><td><a href="https://github.com/piotr-janczukowicz/github-webhook">github-webhook</a></td><td><a href="https://github.com/piotr-janczukowicz/gitlab-webhook">gitlab-webhook</a></td><td><a href="https://github.com/piotr-janczukowicz/bitbucket-cloud-webhook">bitbucket-cloud-webhook</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The clients and SDKs bring their transport with them:
+      <a href="https://github.com/piotr-janczukowicz/github-client">github-client</a>,
+      <a href="https://github.com/piotr-janczukowicz/gitlab-client">gitlab-client</a> or
+      <a href="https://github.com/piotr-janczukowicz/bitbucket-client">bitbucket-client</a>, all built on
+      <a href="https://github.com/piotr-janczukowicz/common-core">common-core</a>.</p>
+  </section>
+
+  <section class="wrap" id="products">
+    <h2>Supported products</h2>
+    <div class="scroll">
+    <table id="products-table">
+      <thead><tr><th scope="col">Product</th><th scope="col">SDK and REST</th><th scope="col">GraphQL</th><th scope="col">Webhooks</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">github.com</th><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr><th scope="row">GitHub Enterprise Cloud</th><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr><th scope="row">GitHub Enterprise Server</th><td>yes</td><td>-</td><td>yes</td></tr>
+        <tr><th scope="row">gitlab.com</th><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr><th scope="row">GitLab Dedicated</th><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr><th scope="row">GitLab self-managed</th><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr><th scope="row">Bitbucket Cloud</th><td>yes</td><td>-</td><td>yes</td></tr>
+        <tr><th scope="row">Bitbucket Data Center</th><td>transport only</td><td>-</td><td>-</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The README of each library names the releases and API versions it covers.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>What they have in common</h2>
+    <dl>
+      <div><dt>Typed and immutable</dt><dd>Requests, answers and events are Java records.</dd></div>
+      <div><dt>Built for change</dt><dd>A value, field or event the platform adds later does not fail your code.</dd></div>
+      <div><dt>Limits and pages handled</dt><dd>Rate limits are waited out, and lists are followed page by page as you read them.</dd></div>
+      <div><dt>Webhooks checked first</dt><dd>The receiver verifies a delivery before it parses anything.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>The libraries are new and not yet proven in production. Verify the behavior of any operation you depend on.</p>
+  <p>Unofficial. Not made, endorsed or sponsored by GitHub, GitLab or Atlassian; their names are trademarks of their owners, used here only to say what the libraries talk to.</p>
+</footer>
+</body>
+</html>
